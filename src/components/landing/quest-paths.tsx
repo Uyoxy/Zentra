@@ -29,19 +29,17 @@ const DOTS = Array.from({ length: 50 }, (_, i) => ({
   opacity: 0.6 + seededRandom(i * 3 + 3) * 0.2,
 }));
 
-// label: optional prefix text in dark, amount in green
-// positions tuned to match the Stellar logo arcs
-const rewardLabels = [
-  { id: 1, prefix: "", amount: "+75 XLM", left: "28%", top: "14%" },
-  { id: 2, prefix: "Quest", amount: "+95 XLM", left: "68%", top: "34%" },
+const learningLabels = [
+  { id: 1, prefix: "Explore", amount: "Foundations", left: "28%", top: "14%" },
+  { id: 2, prefix: "Practice", amount: "Digital skills", left: "68%", top: "34%" },
   {
     id: 3,
-    prefix: "Tier Completed",
-    amount: "+60 XLM",
+    prefix: "Build",
+    amount: "Confidence",
     left: "18%",
     top: "54%",
   },
-  { id: 4, prefix: "", amount: "+680 XLM", left: "62%", top: "72%" },
+  { id: 4, prefix: "Learn", amount: "At your pace", left: "62%", top: "72%" },
 ];
 
 const QuestPaths = () => {
@@ -70,7 +68,7 @@ const QuestPaths = () => {
         style={{ fontFamily: poppins.style.fontFamily }}
       >
         <span className="inline-block rounded-[20px] border border-white bg-surface px-4 py-2 text-[13px] font-semibold text-text-primary">
-          Earn Quest
+          Learning preview
         </span>
       </div>
 
@@ -82,16 +80,16 @@ const QuestPaths = () => {
             <h1
               className={`${bricolage.className} max-w-[500px] text-[32px] leading-[1.2] font-bold tracking-[-0.5px] text-text-primary sm:text-[40px] lg:text-[52px]`}
             >
-              Complete your tier, Unlock quest and Earn more.
+              Explore practical skills at your own pace.
             </h1>
 
             <p
               className="max-w-[450px] text-base leading-[1.6] text-text-secondary"
               style={{ fontFamily: poppins.style.fontFamily, fontWeight: 400 }}
             >
-              A structured, tier-based course designed to take you from beginner
-              to building real applications on the Stellar blockchain. Unlock new
-              quests and earn rewards at every stage.
+              Browse sample lessons on digital skills, financial literacy, and
+              blockchain fundamentals. Progress and rewards are not connected in
+              this preview.
             </p>
 
             <button
@@ -99,7 +97,7 @@ const QuestPaths = () => {
               className="rounded-[24px] bg-surface px-8 py-3 text-base font-semibold text-text-primary transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               style={{ fontFamily: poppins.style.fontFamily, fontWeight: 600 }}
             >
-              Start Learning
+              Browse sample lessons
             </button>
           </div>
 
@@ -120,7 +118,7 @@ const QuestPaths = () => {
               />
 
               {/* Reward labels — dark prefix + green amount, no icon */}
-              {rewardLabels.map((label) => (
+              {learningLabels.map((label) => (
                 <div
                   key={label.id}
                   className="absolute flex items-center gap-2 rounded-full bg-surface px-4 py-2 shadow-lg"
@@ -137,7 +135,7 @@ const QuestPaths = () => {
                   {label.prefix ? (
                     <span className="text-text-primary">{label.prefix}</span>
                   ) : null}
-                  <span className="text-success">{label.amount}</span>
+                    <span className="text-success">{label.amount}</span>
                 </div>
               ))}
             </div>

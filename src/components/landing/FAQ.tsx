@@ -9,25 +9,25 @@ interface FAQItem {
 
 const faqData: FAQItem[] = [
   {
-    question: "What is Learnault?",
+    question: "What is Zentra?",
     answer:
-      "Learnault is a decentralized learn-to-earn platform built on the Stellar blockchain. We help users learn digital skills, earn token rewards for their progress, and receive verifiable on-chain credentials.",
+      "Zentra is an educational platform preview with sample lessons covering practical skills, financial literacy, and blockchain fundamentals. Account, payment, wallet, and credential services are not connected in this preview.",
   },
   {
     question: "How do I earn rewards?",
-    answer: "You earn rewards automatically by completing learning modules, passing quizzes, and actively participating in community challenges.",
+    answer: "Rewards are not currently available. The learning screens are previews and do not issue tokens or record on-chain activity.",
   },
   {
     question: "Are certificates recognized?",
-    answer: "Yes, our certificates are partnered with industry leaders and can be verified seamlessly for absolute authenticity.",
+    answer: "Credential issuance and verification are not implemented in this repository.",
   },
   {
     question: "Is it free to use?",
-    answer: "We offer a robust free tier to get you started, along with premium pathways for advanced certifications and higher earning potential.",
+    answer: "You can explore the current sample learning pages without creating an account. No paid plans are offered through this preview.",
   },
   {
     question: "Do I need crypto knowledge?",
-    answer: "Not at all! Our platform is designed to be incredibly user-friendly for beginners. Any technical aspects operate behind the scenes.",
+    answer: "No wallet is needed to explore the sample lessons. Do not enter a real PIN, password, or wallet secret into preview forms.",
   },
 ];
 

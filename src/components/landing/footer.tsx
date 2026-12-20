@@ -1,30 +1,29 @@
-import Image from "next/image";
 import Link from "next/link";
 
 
 
 
 const navLinks = {
-  Platform: ["Learn", "Quests", "Treasury", "Network"],
-  Resources: ["Documentation", "API", "Smart Contracts", "Help Center"],
-  Legal: ["Privacy Policy", "Terms of Service", "Cookie Policy"],
+  Explore: [
+    { label: "Course catalog", href: "/catalog" },
+    { label: "Lesson preview", href: "/learn" },
+    { label: "Quiz preview", href: "/quiz" },
+  ],
+  Project: [
+    { label: "GitHub", href: "https://github.com/uyoxy/Zentra" },
+    { label: "Architecture", href: "https://github.com/uyoxy/Zentra/blob/main/docs/ARCHITECTURE.md" },
+    { label: "Security", href: "https://github.com/uyoxy/Zentra/blob/main/docs/SECURITY.md" },
+  ],
+  Account: [
+    { label: "Sign in preview", href: "/login" },
+    { label: "Sign up preview", href: "/signup" },
+  ],
 };
 
 const socialLinks = [
   {
-    label: "Twitter",
-    href: "https://twitter.com",
-    icon: "/assets/Footer/twitter.png",
-  },
-  {
-    label: "Instagram",
-    href: "https://instagram.com",
-    icon: "/assets/Footer/IG.png",
-  },
-  {
     label: "GitHub",
-    href: "https://github.com",
-    icon: "/assets/Footer/github.png",
+    href: "https://github.com/uyoxy/Zentra",
   },
 ];
 
@@ -45,22 +44,21 @@ const Footer = () => {
             {/* Logo */}
             <Link href="/" className="mb-5 flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/25 bg-primary/10">
-                <Image src="/assets/Footer/Vector.png" alt="Learnault logo" width={24} height={24} />
+                <img src="/assets/logo-icon.svg" alt="" width={24} height={24} />
               </div>
               <span className="text-[17px] font-bold text-text-primary">
-                Learnault
+                ZENTRA
               </span>
             </Link>
 
             <p className="mb-7 max-w-[220px] text-sm leading-7 text-text-muted">
-              Decentralized learn-to-earn platform on Stellar. Build skills, earn
-              rewards, and prove your knowledge.
+              Innovation Without Limits.
             </p>
 
 
             {/* Social icons */}
             <div className="flex items-center gap-2.5">
-              {socialLinks.map(({ label, href, icon }) => (
+              {socialLinks.map(({ label, href }) => (
                 <Link
                   key={label}
                   href={href}
@@ -69,7 +67,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.06] bg-text-secondary/5 text-text-muted transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <Image src={icon} alt={label} width={16} height={16} />
+                  <span aria-hidden="true" className="text-xs font-bold">GH</span>
                 </Link>
               ))}
             </div>
@@ -87,8 +85,8 @@ const Footer = () => {
                 {items.map((item) => (
                   <li key={item}>
                     <Link
-                      href="#"
-                  className="group inline-flex items-center gap-1.5 text-sm text-text-muted transition hover:text-text-primary"
+                      href={item.href}
+                      className="group inline-flex items-center gap-1.5 text-sm text-text-muted transition hover:text-text-primary"
                     >
                       <span className="inline-block h-px w-0 bg-primary transition-all duration-200 group-hover:w-3" />
                       {item}
@@ -103,14 +101,14 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-7 sm:flex-row">
           <p className="text-xs font-light text-text-muted">
-            © {year} Learnault. All rights reserved.
+            © {year} Zentra. All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-xs text-text-muted">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
               </span>
-            Built on Stellar Network
+            Learning platform preview
           </div>
         </div>
       </div>

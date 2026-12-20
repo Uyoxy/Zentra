@@ -1,8 +1,8 @@
 {
-    "name": "learnault",
+    "name": "zentra",
     "version": "0.1.0",
     "private": true,
-    "description": "Decentralized learn-to-earn platform on Stellar",
+    "description": "Zentra — Innovation Without Limits.",
     "keywords": [
         "stellar",
         "education",
@@ -10,13 +10,12 @@
         "learn-to-earn",
         "soroban"
     ],
-    "homepage": "https://github.com/learnault/learnault",
+    "homepage": "https://github.com/uyoxy/Zentra",
     "repository": {
         "type": "git",
-        "url": "https://github.com/learnault/learnault.git"
+        "url": "https://github.com/uyoxy/Zentra.git"
     },
     "license": "MIT",
-    "author": "Learnault Contributors",
     "scripts": {
         "dev": "next dev",
         "lint": "eslint",

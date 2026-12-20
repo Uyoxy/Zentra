@@ -1,7 +1,7 @@
 import { heroBg, heroPeople, people } from '../../../public/assets';
 
-import { Button } from '@/components/ui/Button';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Syne } from 'next/font/google';
 
 const syne = Syne({
@@ -29,25 +29,25 @@ const Hero = () => {
           </h1>
 
           <p className="max-w-md text-sm sm:leading-7 text-text-secondary sm:text-lg">
-            Join the first decentralized learning protocol in the Stellar
-            Ecosystem. Enhance your skills while earning XLM and obtaining
-            verifiable credentials that will position you favorably with hiring
-            managers.
+            Explore practical learning previews in digital skills, financial
+            literacy, and blockchain fundamentals. Zentra is building an
+            accessible learning experience—account, reward, and credential
+            services are not connected in this preview.
           </p>
 
           <div className="grid items-center grid-cols-2 gap-3 sm:flex sm:mt-14 sm:flex-wrap sm:gap-4">
-            <Button
-              type="button"
-              className="px-4 py-3 text-sm font-bold transition rounded-full bg-primary text-text-primary hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-8"
+            <Link
+              href="/catalog"
+              className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-bold text-text-primary transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-8"
             >
-              Start Learning
-            </Button>
-            <Button
-              type="button"
-              className="px-4 py-3 text-sm font-bold transition border rounded-full border-border bg-secondary-background text-text-primary hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-8"
+              Explore lessons
+            </Link>
+            <Link
+              href="#how-it-works"
+              className="inline-flex items-center justify-center rounded-full border border-border bg-secondary-background px-4 py-3 text-sm font-bold text-text-primary transition hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-8"
             >
-              Explore Quests
-            </Button>
+              How it works
+            </Link>
           </div>
 
           <div className="flex items-center justify-center gap-3 sm:justify-start">
@@ -59,7 +59,7 @@ const Hero = () => {
               className="w-auto h-6"
             />
             <p className="text-sm font-medium text-text-primary">
-              1k+ Learners already joined
+              1k+               Learn at your own pace
             </p>
           </div>
         </div>
@@ -67,7 +67,7 @@ const Hero = () => {
         <div className="order-1 mx-auto w-full max-w-[360px] lg:order-2 lg:max-w-[524px] lg:justify-self-center">
           <Image
             src={heroPeople}
-            alt="Learners on Learnault"
+            alt="Learners exploring a digital learning experience"
             width={524}
             height={619}
             priority

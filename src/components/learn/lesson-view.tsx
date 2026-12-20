@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 
-// Frontend/design only — static mock content, no fetching/backend.
+// Preview content only; lesson progress is not persisted.
 
 export interface LessonStep {
   heading: string;
@@ -44,8 +44,8 @@ export const MOCK_LESSON: Lesson = {
       heading: "Earning while you learn",
       image: { src: "/assets/why-learnault/earn.svg", alt: "A reward coin" },
       body: [
-        "On Learnault you finish short lessons and quizzes to earn XLM rewards.",
-        "Your progress is recorded on Stellar, giving you verifiable proof of what you have learned.",
+        "Learning platforms can use rewards to encourage people to complete lessons.",
+        "Zentra does not currently issue rewards or record learner progress on Stellar.",
       ],
     },
   ],
@@ -68,6 +68,9 @@ export function LessonView({
 
   return (
     <article className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-6 bg-[#F9FAFB] px-4 py-8 font-body sm:px-6">
+      <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+        Lesson preview — your progress is not saved.
+      </p>
       {/* In-module progress */}
       <header className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between">

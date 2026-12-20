@@ -2,6 +2,7 @@
 
 import { Search, Clock3 } from "lucide-react";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 type Category =
   | "All"
@@ -14,7 +15,6 @@ type CourseModule = {
   title: string;
   category: Exclude<Category, "All">;
   duration: string;
-  reward: string;
   difficulty: "Beginner" | "Intermediate" | "Advanced";
   description: string;
 };
@@ -25,7 +25,6 @@ const courseModules: CourseModule[] = [
     title: "What is a Digital Wallet?",
     category: "Financial Literacy",
     duration: "10 min",
-    reward: "$0.25",
     difficulty: "Beginner",
     description:
       "Learn the basics of storing and sending value safely through a mobile wallet.",
@@ -35,7 +34,6 @@ const courseModules: CourseModule[] = [
     title: "Understanding Stablecoins (USDC)",
     category: "Financial Literacy",
     duration: "12 min",
-    reward: "$0.25",
     difficulty: "Beginner",
     description:
       "See how stablecoins reduce volatility and make everyday payments easier.",
@@ -45,7 +43,6 @@ const courseModules: CourseModule[] = [
     title: "Sending Money Across Borders",
     category: "Financial Literacy",
     duration: "15 min",
-    reward: "$0.50",
     difficulty: "Intermediate",
     description:
       "Explore the cost, speed, and trust factors behind low-cost remittances.",
@@ -55,7 +52,6 @@ const courseModules: CourseModule[] = [
     title: "Using Email Effectively",
     category: "Digital Skills",
     duration: "12 min",
-    reward: "$0.25",
     difficulty: "Beginner",
     description:
       "Build confidence with professional email habits, subject lines, and tone.",
@@ -65,7 +61,6 @@ const courseModules: CourseModule[] = [
     title: "Online Safety & Scams",
     category: "Digital Skills",
     duration: "14 min",
-    reward: "$0.50",
     difficulty: "Intermediate",
     description:
       "Spot phishing patterns and protect your digital identity in everyday life.",
@@ -75,7 +70,6 @@ const courseModules: CourseModule[] = [
     title: "Creating a Professional Profile",
     category: "Digital Skills",
     duration: "10 min",
-    reward: "$0.25",
     difficulty: "Beginner",
     description:
       "Turn a simple profile into a more credible introduction for jobs and gigs.",
@@ -85,7 +79,6 @@ const courseModules: CourseModule[] = [
     title: "Business Idea Validation",
     category: "Entrepreneurship",
     duration: "15 min",
-    reward: "$0.50",
     difficulty: "Intermediate",
     description:
       "Test a business concept quickly with customer signals and practical assumptions.",
@@ -95,7 +88,6 @@ const courseModules: CourseModule[] = [
     title: "Tracking Business Expenses",
     category: "Entrepreneurship",
     duration: "12 min",
-    reward: "$0.25",
     difficulty: "Beginner",
     description:
       "Learn a simple routine for separating personal and business spending.",
@@ -105,7 +97,6 @@ const courseModules: CourseModule[] = [
     title: "Reaching Customers Digitally",
     category: "Entrepreneurship",
     duration: "16 min",
-    reward: "$0.50",
     difficulty: "Advanced",
     description:
       "Choose channels that help a small business grow without overcomplicating the plan.",
@@ -148,20 +139,20 @@ const LearningCatalog = () => {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <span className="inline-flex rounded-full border border-[#F4B42A]/40 bg-[#FFF8E8] px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-[#C98A00]">
-              In-app catalog
+              Sample catalog
             </span>
             <h1 className="mt-4 text-[30px] leading-tight font-bold text-[#080B13] sm:text-[40px] lg:text-[48px]">
               Browse modules and learning paths
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#506078] sm:text-lg">
-              Filter by topic, search by skill, and pick a bite-sized lesson that fits your next milestone.
+              Filter by topic and explore bite-sized lesson outlines across practical skills.
             </p>
           </div>
 
           <div className="rounded-2xl border border-[#E5EAF0] bg-white px-4 py-4 shadow-sm sm:px-5">
-            <p className="text-sm font-semibold text-[#12161F]">Trending now</p>
+            <p className="text-sm font-semibold text-[#12161F]">Preview content</p>
             <p className="mt-2 text-sm text-[#506078]">
-              Digital wallets • online safety • business planning
+              Lessons are examples; enrollment, saved progress, and rewards are not connected.
             </p>
           </div>
         </div>
@@ -170,6 +161,7 @@ const LearningCatalog = () => {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <label className="flex flex-1 items-center gap-3 rounded-full border border-[#E5EAF0] bg-[#F8F9FB] px-4 py-3">
               <Search className="h-5 w-5 text-[#64748B]" />
+              <span className="sr-only">Search sample modules</span>
               <input
                 type="search"
                 value={query}
@@ -246,17 +238,17 @@ const LearningCatalog = () => {
                       <Clock3 className="h-4 w-4" />
                       {module.duration}
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#F8F9FB] px-3 py-2 text-[#506078]">
-                      Reward {module.reward}
+                    <span className="inline-flex items-center rounded-full bg-[#F8F9FB] px-3 py-2 text-[#506078]">
+                      Sample lesson
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    className="mt-6 inline-flex items-center justify-center rounded-full bg-[#F4B42A] px-4 py-3 text-sm font-semibold text-[#1A1A1A] transition hover:bg-[#e6a81f]"
+                  <Link
+                    href="/learn"
+                    className="mt-6 inline-flex items-center justify-center rounded-full bg-[#F4B42A] px-4 py-3 text-sm font-semibold text-[#1A1A1A] transition hover:bg-[#e6a81f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A5B00]"
                   >
-                    Start module
-                  </button>
+                    Preview lesson
+                  </Link>
                 </article>
               ))}
             </div>

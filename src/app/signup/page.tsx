@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { Syne } from "next/font/google";
-import { CheckCircle } from "lucide-react";
 import TextInput from "@/components/form/TextInput";
 import { Button } from "@/components/ui/Button";
+import Link from "next/link";
 
 const syne = Syne({ subsets: ["latin"], weight: ["700", "800"] });
 
@@ -68,7 +68,7 @@ function StepCredentials({
           Create your account
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
-          Join thousands of learners earning while they grow.
+          This account-creation flow is a preview; it does not create an account.
         </p>
       </div>
 
@@ -135,9 +135,9 @@ function StepCredentials({
 
       <p className="text-center text-sm text-[#475569]">
         Already have an account?{" "}
-        <a href="#" className="font-medium text-[#14B8A6] hover:underline">
+        <Link href="/login" className="font-medium text-[#14B8A6] hover:underline">
           Sign in
-        </a>
+        </Link>
       </p>
     </div>
   );
@@ -243,7 +243,7 @@ function StepInterests({
 }
 
 // ── Step 3 — Welcome bonus ───────────────────────────────────────────────────
-function StepWelcome({ email, onDone }: { email: string; onDone: () => void }) {
+function StepWelcome({ email }: { email: string }) {
   return (
     <div className="flex flex-col items-center gap-6 text-center">
       {/* Reward badge */}
@@ -253,37 +253,35 @@ function StepWelcome({ email, onDone }: { email: string; onDone: () => void }) {
 
       <div>
         <h1 className={`${syne.className} text-[28px] font-bold text-[#0F172A]`}>
-          You&apos;re in!
+          Preview complete
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
-          Welcome to Learnault, <span className="font-medium text-[#0F172A]">{email}</span>
+          Thanks for exploring Zentra, <span className="font-medium text-[#0F172A]">{email}</span>
         </p>
       </div>
 
-      {/* Bonus card */}
-      <div className="w-full rounded-2xl border border-[#F5B841]/50 bg-gradient-to-br from-[#FEF3C7] to-[#FFF] p-5">
+      <div className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
         <p className="text-xs font-medium uppercase tracking-wide text-[#D97706]">
-          Welcome Bonus
+          Preview only
         </p>
-        <p className="mt-1 text-[36px] font-bold text-[#0F172A]">
-          $0.50{" "}
-          <span className="text-[20px] font-medium text-[#475569]">USDC</span>
+        <p className="mt-2 text-lg font-semibold text-[#0F172A]">
+          No account or reward was created
         </p>
         <p className="mt-1 text-sm text-[#475569]">
-          Credited to your wallet once your first lesson is complete.
+          Account registration, wallet setup, and reward distribution are not
+          connected to this preview.
         </p>
-        <div className="mt-3 flex items-center gap-1.5 text-[12px] text-[#16A34A]">
-          <CheckCircle size={14} aria-hidden="true" />
-          Powered by Stellar blockchain
-        </div>
       </div>
 
-      <Button variant="primary" onClick={onDone} className="w-full">
-        Start Learning
-      </Button>
+      <Link
+        href="/catalog"
+        className="inline-flex w-full items-center justify-center rounded-full bg-[#F5B841] px-4 py-3 text-sm font-semibold text-[#0F172A] transition hover:bg-[#e6a81f]"
+      >
+        Explore sample lessons
+      </Link>
 
       <p className="text-xs text-[#94A3B8]">
-        Your progress and rewards are stored securely on-chain.
+        No information entered here is sent to or stored by an account service.
       </p>
     </div>
   );
@@ -307,11 +305,16 @@ export default function SignupPage() {
         {/* Logo */}
         <div className="mb-6 flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logo-icon.svg" alt="Learnault" className="h-7 w-7" />
+          <img src="/assets/logo-icon.svg" alt="" className="h-7 w-7" />
           <span className={`${syne.className} text-[18px] font-bold text-[#0F172A]`}>
-            Learnault
+            ZENTRA
           </span>
         </div>
+
+        <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+          Interactive preview only. Do not enter real credentials; nothing is
+          submitted or stored.
+        </p>
 
         <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
           {/* Progress */}
@@ -336,10 +339,7 @@ export default function SignupPage() {
             />
           )}
           {step === 3 && (
-            <StepWelcome
-              email={email}
-              onDone={() => alert("Onboarding complete — navigate to /dashboard")}
-            />
+            <StepWelcome email={email} />
           )}
         </div>
       </div>

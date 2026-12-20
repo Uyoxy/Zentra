@@ -59,7 +59,6 @@ type TierStatus = "available" | "locked";
 type LearningTier = {
   tier: string;
   title: string;
-  reward: string;
   duration: string;
   level: string;
   description: string;
@@ -74,7 +73,6 @@ const tiers: LearningTier[] = [
   {
     tier: "Tier 1",
     title: "Stellar Basics",
-    reward: "80 XLM",
     duration: "4 hours",
     level: "Beginner",
     description:
@@ -88,7 +86,6 @@ const tiers: LearningTier[] = [
   {
     tier: "Tier 2",
     title: "Stellar Integration",
-    reward: "120 XLM",
     duration: "3 hours",
     level: "Intermediate",
     description:
@@ -101,7 +98,6 @@ const tiers: LearningTier[] = [
   {
     tier: "Tier 3",
     title: "Scale node to L2",
-    reward: "540 XLM",
     duration: "7 hours",
     level: "Advanced",
     description:
@@ -130,14 +126,14 @@ const LearningPaths = () => {
     <section className="bg-surface px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1180px]">
         <header className="max-w-2xl">
-          <TierBadge label="Stellar Learning Path" />
+          <TierBadge label="Example learning path" />
           <h2 className="font-heading mt-5 text-[28px] leading-[1.12] font-bold text-text-primary sm:text-[42px] lg:text-[48px]">
-            Master Stellar. Earn as you progress.
+            Explore Stellar fundamentals
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
-            A structured, tier-based course that takes you from beginner to
-            building real applications on the Stellar blockchain — with rewards
-            and quests unlocked at every stage.
+            Sample topics introduce Stellar wallets, transactions, and smart
+            contract concepts. This learning path is illustrative; it does not
+            enroll learners, save progress, or issue rewards.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -166,9 +162,9 @@ const LearningPaths = () => {
               >
                 <div className="flex items-start justify-between gap-3">
                   <TierBadge label={tier.tier} />
-                  <p className="text-right text-sm font-bold text-text-primary sm:text-base">
-                    {tier.reward}
-                  </p>
+                  <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-text-muted">
+                    Sample
+                  </span>
                 </div>
 
                 <h3 className="mt-5 text-xl font-bold text-text-primary sm:text-2xl">

@@ -1,97 +1,57 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { User } from "lucide-react";
+import { BookOpen, Compass, Lightbulb } from "lucide-react";
 
-const testimonials = [
+const learningHighlights = [
   {
-    quote:
-      "Learnault helped me land my first remote job. The verifiable credentials proved my skills to employers who otherwise wouldn't have looked at my resume.",
-    author: "Amara",
-    role: "Frontend Developer",
-    location: "Nigeria",
+    title: "Short lesson previews",
+    description:
+      "Explore concise introductions to digital skills, financial literacy, and blockchain topics.",
+    icon: BookOpen,
   },
   {
-    quote:
-      "I earned while learning blockchain — it changed my life. The token rewards paid for my internet connection while I studied smart contracts.",
-    author: "Raj",
-    role: "Web3 Engineer",
-    location: "India",
+    title: "Practice at your pace",
+    description:
+      "Move through the sample material at your own pace. Progress is not saved in this preview.",
+    icon: Compass,
   },
   {
-    quote:
-      "The credentials I earned are recognized by real employers. I transitioned from graphic design to UI/UX in just 3 months using the platform.",
-    author: "Sofia",
-    role: "Product Designer",
-    location: "Brazil",
+    title: "Understand the technology",
+    description:
+      "Learn foundational concepts behind Stellar and digital wallets without connecting a wallet.",
+    icon: Lightbulb,
   },
 ];
 
 const Testimonial = () => {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section className="bg-background py-24">
       <div className="container mx-auto max-w-7xl px-4">
-        {/* Header */}
         <div className="mb-20 text-center">
-          <motion.h2
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={shouldReduceMotion ? { duration: 0 } : undefined}
-            className="mb-6 font-heading text-4xl font-bold md:text-5xl lg:text-6xl text-text-primary"
-          >
-            What Our Learners Say
-          </motion.h2>
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.1 }}
-            className="mx-auto max-w-xl text-lg md:text-xl font-body text-text-secondary"
-          >
-            Join thousands of learners who are already building their careers
-            and earning rewards.
-          </motion.p>
+          <h2 className="mb-6 font-heading text-4xl font-bold text-text-primary md:text-5xl lg:text-6xl">
+            Learn by exploring
+          </h2>
+          <p className="mx-auto max-w-xl font-body text-lg text-text-secondary md:text-xl">
+            A transparent preview of the learning experience Zentra is building.
+          </p>
         </div>
 
-        {/* Testimonials Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {testimonials.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={shouldReduceMotion ? { duration: 0 } : { delay: index * 0.1 }}
-              className="flex flex-col justify-between rounded-2xl bg-surface p-10 ring-1 ring-border"
+          {learningHighlights.map(({ title, description, icon: Icon }) => (
+            <article
+              key={title}
+              className="rounded-2xl bg-surface p-8 ring-1 ring-border sm:p-10"
             >
-              {/* Quote Icon + Text */}
-              <div className="relative mb-10">
-                <p className="relative z-10 pr-8 font-body text-base leading-relaxed text-text-secondary">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
+              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-text-primary">
+                <Icon aria-hidden="true" className="h-6 w-6" />
               </div>
-
-              {/* Author */}
-              <div className="flex items-center gap-4 border-t border-border pt-6">
-                {/* Empty Avatar Placeholder */}
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-secondary-background">
-                  <User className="h-6 w-6 text-text-muted" />
-                </div>
-
-                <div>
-                  <h4 className="font-heading text-base font-bold text-text-primary">
-                    {item.author}
-                  </h4>
-                  <p className="font-body text-sm text-text-secondary">
-                    {item.role} &bull; {item.location}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+              <h3 className="font-heading text-xl font-bold text-text-primary">
+                {title}
+              </h3>
+              <p className="mt-3 font-body text-base leading-relaxed text-text-secondary">
+                {description}
+              </p>
+            </article>
           ))}
         </div>
       </div>

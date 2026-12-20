@@ -16,42 +16,42 @@ const reasons: Reason[] = [
   {
     title: "Earn While Learning",
     description:
-      "Complete courses and earn LEARN tokens that have real value on the Stellar blockchain.",
+      "Explore lesson previews on practical topics. Rewards are not issued in this frontend preview.",
     icon: "/assets/why-learnault/earn.svg",
   },
   {
     title: "On-chain Credentials",
     description:
-      "Receive verifiable certificates that employers can instantly validate.",
+      "Learn how verifiable credentials work. Zentra does not currently issue on-chain credentials.",
     icon: "/assets/why-learnault/protection.svg",
   },
   {
     title: "Global Community",
     description:
-      "Connect with learners and employers from Africa, Latin America, and Southeast Asia.",
+      "Start with self-paced sample lessons designed for a broad range of learners.",
     icon: "/assets/why-learnault/community.svg",
   },
   {
     title: "Secure Wallets",
     description:
-      "Your earnings are safely stored in Stellar wallets that you control.",
+      "Explore wallet and key concepts without connecting a wallet or sharing sensitive information.",
     icon: "/assets/why-learnault/digital-wallet.svg",
   },
   {
     title: "Quick Payouts",
     description:
-      "Withdraw your earnings anytime with fast, low-fee blockchain transactions.",
+      "Read about payment concepts. Wallet connections and payouts are not available yet.",
     icon: "/assets/why-learnault/payouts.svg",
   },
   {
     title: "No Borders",
     description:
-      "Access opportunities regardless of your location or financial background.",
+      "Browse the current learning preview without an account.",
     icon: "/assets/why-learnault/global.svg",
   },
 ];
 
-const WhyLearnault = () => {
+const WhyZentra = () => {
   return (
     <section className="bg-secondary-background px-4 py-20 sm:px-6 lg:px-8 lg:py-35.5">
       <div className="mx-auto max-w-260">
@@ -62,9 +62,9 @@ const WhyLearnault = () => {
             The Future of Learning
           </h2>
           <p className="mx-auto mt-5 max-w-160 text-base leading-tight text-text-secondary sm:text-lg sm:leading-[1.35]">
-            Unlock your potential with cutting-edge courses, earn valuable
-            rewards, and gain access to exclusive opportunities that will shape
-            your future.
+            Explore a growing set of learning previews built around practical
+            skills. Account, reward, wallet, and credential services are not
+            connected yet.
           </p>
         </div>
 
@@ -101,5 +101,5 @@ const WhyLearnault = () => {
   );
 };
 
-export default WhyLearnault;
+export default WhyZentra;
 

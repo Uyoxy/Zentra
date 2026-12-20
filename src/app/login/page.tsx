@@ -16,6 +16,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [pin, setPin] = useState("");
   const [touched, setTouched] = useState({ email: false, pin: false });
+  const [notice, setNotice] = useState("");
 
   const emailValid = isValidEmail(email);
   const pinValid = pin.length === PIN_LENGTH;
@@ -29,9 +30,11 @@ export default function LoginPage() {
   }
 
   function handleSubmit(e: React.FormEvent) {
-    // No authentication here — visual flow only.
     e.preventDefault();
     setTouched({ email: true, pin: true });
+    setNotice(
+      "Sign-in is not connected in this preview. No account data was sent or saved.",
+    );
   }
 
   return (
@@ -40,9 +43,9 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="mb-6 flex items-center justify-center gap-2 sm:justify-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logo-icon.svg" alt="Learnault" className="h-7 w-7" />
+          <img src="/assets/logo-icon.svg" alt="" className="h-7 w-7" />
           <span className="font-heading text-[18px] font-bold text-[#0F172A]">
-            Learnault
+            ZENTRA
           </span>
         </div>
 
@@ -52,9 +55,14 @@ export default function LoginPage() {
               Welcome back
             </h1>
             <p className="mt-1 text-sm text-[#475569]">
-              Sign in to keep learning and earning.
+              Sign-in is not available in this frontend preview.
             </p>
           </div>
+
+          <p className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+            Do not enter a real password, PIN, or wallet secret. This form does
+            not send or store your information.
+          </p>
 
           <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
             <TextInput
@@ -86,11 +94,9 @@ export default function LoginPage() {
                 state={pinError ? "error" : "default"}
                 errorMessage="Your PIN must be 6 digits"
               />
-              <div className="flex justify-end">
-                <Button variant="link" size="sm">
-                  Forgot PIN?
-                </Button>
-              </div>
+              <p className="text-right text-xs text-[#64748B]">
+                Account recovery is not available in this preview.
+              </p>
             </div>
 
             <Button
@@ -103,8 +109,14 @@ export default function LoginPage() {
             </Button>
           </form>
 
+          {notice && (
+            <p className="mt-4 rounded-lg bg-[#F1F5F9] p-3 text-sm text-[#334155]" role="status">
+              {notice}
+            </p>
+          )}
+
           <p className="mt-6 text-center text-sm text-[#475569]">
-            New to Learnault?{" "}
+            New to Zentra?{" "}
             <a
               href="/signup"
               className="font-medium text-[#14B8A6] hover:underline"

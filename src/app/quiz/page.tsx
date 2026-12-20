@@ -1,8 +1,8 @@
 import { QuizContainer } from "@/components/quiz/quiz-container";
 
 export const metadata = {
-  title: "Quiz — Learnault",
-  description: "Test your knowledge with Learnault quizzes",
+  title: "Quiz preview",
+  description: "Try a sample Zentra knowledge check",
 };
 
 export default function QuizPage() {

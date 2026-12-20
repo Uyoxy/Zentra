@@ -27,7 +27,7 @@ const Nav = () => {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/25 bg-primary/10">
             <Image
               src="/assets/logo-icon.svg"
-              alt="Learnault logo"
+              alt=""
               width={20}
               height={20}
             />
@@ -35,7 +35,7 @@ const Nav = () => {
           <span
             className={`${syne.className} text-base font-bold text-text-primary sm:text-lg`}
           >
-            Learnault
+            ZENTRA
           </span>
         </Link>
 
@@ -74,7 +74,7 @@ const Nav = () => {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-primary transition hover:bg-surface md:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-primary transition hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
         >
           <svg
             width="20"

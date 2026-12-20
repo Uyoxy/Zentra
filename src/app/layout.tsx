@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Syne, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -14,8 +14,29 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Learnault",
-  description: "Decentralized learn-to-earn platform on Stellar",
+  metadataBase: new URL("https://github.com/uyoxy/Zentra"),
+  applicationName: "Zentra",
+  title: {
+    default: "Zentra — Innovation Without Limits.",
+    template: "%s | Zentra",
+  },
+  description:
+    "Explore accessible learning previews from Zentra — Innovation Without Limits.",
+  icons: {
+    icon: "/favicon-32x32.svg",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Zentra",
+    title: "Zentra — Innovation Without Limits.",
+    description:
+      "Explore accessible learning previews from Zentra — Innovation Without Limits.",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -28,7 +49,7 @@ export default function RootLayout({
       <body
         className={`${syne.variable} ${inter.variable} font-body antialiased`}
       >
-          {children}
+        {children}
       </body>
     </html>
   );

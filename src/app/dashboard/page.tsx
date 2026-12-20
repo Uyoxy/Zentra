@@ -1,140 +1,77 @@
-import { ProfileHeader } from "@/components/dashboard/ProfileHeader";
-import { StreakIndicator } from "@/components/dashboard/StreakIndicator";
-import { EarningsSnapshot } from "@/components/dashboard/EarningsSnapshot";
-import { ProgressSnapshot } from "@/components/dashboard/ProgressSnapshot";
-import { ContinueLearning } from "@/components/dashboard/ContinueLearning";
-import { RecommendedPaths } from "@/components/dashboard/RecommendedPaths";
-
-const MOCK_USER = {
-  name: "Alex Rivera",
-  email: "alex.rivera@example.com",
-  bio: "Web3 enthusiast learning Stellar blockchain development. Passionate about decentralized finance and building financial tools for emerging markets.",
-  joinDate: "March 2026",
-};
-
-const MOCK_STREAK = {
-  currentStreak: 7,
-  longestStreak: 14,
-  bonusMultiplier: 1.5,
-  weeklyLog: [true, true, true, true, true, false, false],
-};
-
-const MOCK_EARNINGS = {
-  totalUsdc: "12.50",
-  weekUsdc: "2.25",
-  monthUsdc: "8.75",
-  totalXlm: "45",
-  walletConnected: true,
-};
-
-const MOCK_PROGRESS = {
-  completedCourses: 3,
-  totalCourses: 8,
-  overallPercent: 38,
-  badges: [
-    { label: "Stellar Scholar", icon: "award" },
-    { label: "First Quiz", icon: "award" },
-    { label: "Week Warrior", icon: "award" },
-  ],
-};
-
-const MOCK_MODULES = [
-  {
-    title: "Introduction to Stellar",
-    progress: 75,
-    reward: "$0.25 USDC",
-    estimatedTime: "15 min",
-    tier: "Tier 1",
-  },
-  {
-    title: "Stellar Consensus Protocol",
-    progress: 30,
-    reward: "$0.50 USDC",
-    estimatedTime: "20 min",
-    tier: "Tier 1",
-  },
-  {
-    title: "Building with Soroban",
-    progress: 10,
-    reward: "$1.00 USDC",
-    estimatedTime: "30 min",
-    tier: "Tier 2",
-  },
-];
-
-const MOCK_PATHS = [
-  {
-    title: "Stellar Basics",
-    description:
-      "Master wallets, transactions, and the Stellar Consensus Protocol.",
-    reward: "80 XLM",
-    difficulty: "Beginner",
-    duration: "4 hours",
-  },
-  {
-    title: "Stellar Integration",
-    description:
-      "Connect to Horizon, use the Stellar SDK, and build Soroban contracts.",
-    reward: "120 XLM",
-    difficulty: "Intermediate",
-    duration: "3 hours",
-  },
-  {
-    title: "Scale node to L2",
-    description:
-      "Deploy production-grade infrastructure and bridge Stellar assets to L2.",
-    reward: "540 XLM",
-    difficulty: "Advanced",
-    duration: "7 hours",
-  },
-];
+import Link from "next/link";
+import { BookOpen, ShieldCheck, Wallet } from "lucide-react";
 
 export const metadata = {
-  title: "Dashboard — Learnault",
-  description: "Your learning journey at a glance",
+  title: "Dashboard",
+  description: "Zentra learner dashboard preview",
 };
+
+const unavailableFeatures = [
+  {
+    title: "Learning progress",
+    description:
+      "Course enrollment and saved learner progress are not connected yet.",
+    icon: BookOpen,
+  },
+  {
+    title: "Wallet activity",
+    description:
+      "No wallet is connected, and no balances or transactions are available.",
+    icon: Wallet,
+  },
+  {
+    title: "Credentials",
+    description:
+      "Zentra does not currently issue or verify learning credentials.",
+    icon: ShieldCheck,
+  },
+];
 
 export default function DashboardPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-        <ProfileHeader
-          name={MOCK_USER.name}
-          email={MOCK_USER.email}
-          bio={MOCK_USER.bio}
-          joinDate={MOCK_USER.joinDate}
-          className="mb-6"
-        />
+    <main className="min-h-screen bg-[#F8F9FB] px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-5xl">
+        <p className="inline-flex rounded-full border border-[#F4B42A]/40 bg-[#FFF8E8] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#8A5B00]">
+          Preview
+        </p>
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
+          Your learning space
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#506078] sm:text-lg">
+          A personalized dashboard will show your learning activity when
+          accounts and saved progress are available. This preview does not use
+          sample balances or learner records.
+        </p>
 
-        <div className="mb-6 grid gap-6 sm:grid-cols-2">
-          <StreakIndicator
-            currentStreak={MOCK_STREAK.currentStreak}
-            longestStreak={MOCK_STREAK.longestStreak}
-            bonusMultiplier={MOCK_STREAK.bonusMultiplier}
-            weeklyLog={MOCK_STREAK.weeklyLog}
-          />
-          <EarningsSnapshot
-            totalUsdc={MOCK_EARNINGS.totalUsdc}
-            weekUsdc={MOCK_EARNINGS.weekUsdc}
-            monthUsdc={MOCK_EARNINGS.monthUsdc}
-            totalXlm={MOCK_EARNINGS.totalXlm}
-            walletConnected={MOCK_EARNINGS.walletConnected}
-          />
-        </div>
+        <section
+          aria-label="Dashboard feature availability"
+          className="mt-8 grid gap-4 md:grid-cols-3"
+        >
+          {unavailableFeatures.map(({ title, description, icon: Icon }) => (
+            <article
+              key={title}
+              className="rounded-2xl border border-[#E5EAF0] bg-white p-5 shadow-sm"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF8E8] text-[#8A5B00]">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 className="mt-4 text-lg font-semibold text-[#111827]">
+                {title}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-[#506078]">
+                {description}
+              </p>
+            </article>
+          ))}
+        </section>
 
-        <ProgressSnapshot
-          completedCourses={MOCK_PROGRESS.completedCourses}
-          totalCourses={MOCK_PROGRESS.totalCourses}
-          overallPercent={MOCK_PROGRESS.overallPercent}
-          badges={MOCK_PROGRESS.badges}
-          className="mb-6"
-        />
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          <ContinueLearning modules={MOCK_MODULES} />
-          <RecommendedPaths paths={MOCK_PATHS} />
-        </div>
+        <Link
+          href="/catalog"
+          className="mt-8 inline-flex rounded-full bg-[#F4B42A] px-5 py-3 text-sm font-semibold text-[#111827] transition hover:bg-[#e6a81f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A5B00]"
+        >
+          Explore sample lessons
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }

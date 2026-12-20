@@ -1,4 +1,6 @@
-<svg width="195" height="195" viewBox="0 0 195 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M120.377 180.156C144.035 189.956 169.392 195 195 195V83.9522H111.048V0H0C0 25.6078 5.04382 50.9648 14.8435 74.6233C24.6432 98.2818 39.0067 119.778 57.1142 137.886C75.2216 155.993 96.7182 170.357 120.377 180.156Z" fill="white"/>
-<path d="M0 142.808H52.1925V195H0V142.808Z" fill="white"/>
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Zentra mark</title>
+  <rect width="40" height="40" rx="12" fill="#111827"/>
+  <path d="M11 12H29V16L17.6 24H29V28H11V24L22.4 16H11V12Z" fill="#F5B841"/>
+  <circle cx="29" cy="11" r="2" fill="#14B8A6"/>
 </svg>
