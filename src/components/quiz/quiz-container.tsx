@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-import { RewardCelebrationModal } from '@/components/reward/RewardCelebrationModal';
 import { useState } from 'react';
 
 interface QuizQuestion {
@@ -18,7 +17,7 @@ interface QuizQuestion {
   correctIndex: number;
 }
 
-const MOCK_QUESTIONS: QuizQuestion[] = [
+const SAMPLE_QUESTIONS: QuizQuestion[] = [
   {
     question: 'What is the Stellar network primarily used for?',
     options: [
@@ -98,7 +97,6 @@ function QuizResults({
   questions: QuizQuestion[];
   onRestart: () => void;
 }) {
-  const [isRewardOpen, setIsRewardOpen] = useState(true);
   const percentage = Math.round((score / total) * 100);
   const shouldReduceMotion = useReducedMotion();
 
@@ -109,13 +107,6 @@ function QuizResults({
       transition={shouldReduceMotion ? { duration: 0 } : undefined}
       className="mx-auto max-w-2xl px-4 py-12"
     >
-      {isRewardOpen && (
-        <RewardCelebrationModal
-          amount="+$0.25 USDC"
-          badgeLabel="Stellar Scholar"
-          onClose={() => setIsRewardOpen(false)}
-        />
-      )}
       <div className="mb-8 text-center">
         <div className="mb-4 flex justify-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
@@ -125,7 +116,9 @@ function QuizResults({
         <h1 className="mb-2 text-2xl font-bold font-heading text-foreground">
           Quiz Complete!
         </h1>
-        <p className="text-muted-foreground">Here is how you performed</p>
+        <p className="text-muted-foreground">
+          Sample quiz only. Results are not saved and do not issue rewards or credentials.
+        </p>
       </div>
 
       <div className="mb-8 rounded-xl border bg-card p-6 text-center shadow-sm">
@@ -221,8 +214,8 @@ export function QuizContainer() {
   const [isComplete, setIsComplete] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  const question = MOCK_QUESTIONS[currentIndex];
-  const totalQuestions = MOCK_QUESTIONS.length;
+  const question = SAMPLE_QUESTIONS[currentIndex];
+  const totalQuestions = SAMPLE_QUESTIONS.length;
   const isCorrect = selectedIndex === question.correctIndex;
 
   function handleSelect(index: number) {
@@ -259,7 +252,7 @@ export function QuizContainer() {
         score={score}
         total={totalQuestions}
         answers={answers}
-        questions={MOCK_QUESTIONS}
+        questions={SAMPLE_QUESTIONS}
         onRestart={handleRestart}
       />
     );

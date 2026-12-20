@@ -13,9 +13,9 @@ type Step = {
 
 const steps: Step[] = [
   {
-    title: "Learn the Stellar Ecosystem",
+    title: "Explore a lesson",
     description:
-      "Take bite-sized Stellar courses designed to build real-world skills.",
+      "Browse sample lessons about practical skills and blockchain basics.",
     icon: (
       <svg
         width="56"
@@ -73,9 +73,9 @@ const steps: Step[] = [
     ),
   },
   {
-    title: "Two-way earning",
+    title: "Practice concepts",
     description:
-      "Two-way earning through course completion and taking quests.",
+      "Try a sample quiz. Answers and results are not saved.",
     icon: (
       <svg
         width="56"
@@ -132,9 +132,9 @@ const steps: Step[] = [
     ),
   },
   {
-    title: "Verifiable track record",
+    title: "Build your skills",
     description:
-      "As you learn, you can share and showcase your knowledge & badge.",
+      "Progress tracking, rewards, and credentials are not connected in this preview.",
     icon: (
       <svg
         width="56"
@@ -176,7 +176,7 @@ const steps: Step[] = [
 
 const HowItWorks = () => {
   return (
-    <section className="bg-background px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section id="how-it-works" className="bg-background px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
       <div className="mx-auto max-w-5xl">
         {/* Heading */}
         <div className="text-center">
@@ -186,7 +186,7 @@ const HowItWorks = () => {
             How It Works
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
-            Your journey from learning to earning in three simple steps.
+            Explore the sample learning experience in three simple steps.
           </p>
         </div>
 

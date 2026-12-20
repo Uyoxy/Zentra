@@ -14,37 +14,37 @@ type Reason = {
 
 const reasons: Reason[] = [
   {
-    title: "Earn While Learning",
+    title: "Learning previews",
     description:
       "Explore lesson previews on practical topics. Rewards are not issued in this frontend preview.",
     icon: "/assets/why-learnault/earn.svg",
   },
   {
-    title: "On-chain Credentials",
+    title: "Credentials, explained",
     description:
       "Learn how verifiable credentials work. Zentra does not currently issue on-chain credentials.",
     icon: "/assets/why-learnault/protection.svg",
   },
   {
-    title: "Global Community",
+    title: "Self-paced exploration",
     description:
       "Start with self-paced sample lessons designed for a broad range of learners.",
     icon: "/assets/why-learnault/community.svg",
   },
   {
-    title: "Secure Wallets",
+    title: "Wallet concepts",
     description:
       "Explore wallet and key concepts without connecting a wallet or sharing sensitive information.",
     icon: "/assets/why-learnault/digital-wallet.svg",
   },
   {
-    title: "Quick Payouts",
+    title: "Payments, explained",
     description:
       "Read about payment concepts. Wallet connections and payouts are not available yet.",
     icon: "/assets/why-learnault/payouts.svg",
   },
   {
-    title: "No Borders",
+    title: "Open preview",
     description:
       "Browse the current learning preview without an account.",
     icon: "/assets/why-learnault/global.svg",

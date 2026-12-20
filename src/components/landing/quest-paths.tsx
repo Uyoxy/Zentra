@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Bricolage_Grotesque, Poppins } from "next/font/google";
 
 const bricolage = Bricolage_Grotesque({
@@ -44,7 +45,7 @@ const learningLabels = [
 
 const QuestPaths = () => {
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-primary/50">
+    <section id="quests" className="relative flex min-h-screen items-center overflow-hidden bg-primary/50">
       {/* Background dots */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full"
@@ -92,13 +93,13 @@ const QuestPaths = () => {
               this preview.
             </p>
 
-            <button
-              type="button"
-              className="rounded-[24px] bg-surface px-8 py-3 text-base font-semibold text-text-primary transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            <Link
+              href="/catalog"
+              className="inline-flex rounded-[24px] bg-surface px-8 py-3 text-base font-semibold text-text-primary transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               style={{ fontFamily: poppins.style.fontFamily, fontWeight: 600 }}
             >
               Browse sample lessons
-            </button>
+            </Link>
           </div>
 
           {/* Right column — Stellar graphic */}

@@ -5,31 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import {
-  articleIcon,
   chevronRightIcon,
-  clockIcon,
-  playIcon,
-  sproutIcon,
 } from "../../../public/assets";
 
-const learningPathIcons: Record<
-  "clock" | "sprout" | "play" | "article" | "chevronRight",
-  StaticImageData
-> = {
-  clock: clockIcon,
-  sprout: sproutIcon,
-  play: playIcon,
-  article: articleIcon,
+const learningPathIcons: Record<"chevronRight", StaticImageData> = {
   chevronRight: chevronRightIcon,
 };
 
 type PathIconName = keyof typeof learningPathIcons;
 
 const pathIconSizes: Record<PathIconName, { width: number; height: number }> = {
-  clock: { width: 20, height: 20 },
-  sprout: { width: 16, height: 16 },
-  play: { width: 16, height: 16 },
-  article: { width: 16, height: 16 },
   chevronRight: { width: 20, height: 20 },
 };
 
@@ -54,58 +39,34 @@ const PathIcon = ({
   );
 };
 
-type TierStatus = "available" | "locked";
-
 type LearningTier = {
   tier: string;
   title: string;
-  duration: string;
-  level: string;
   description: string;
-  videos: number;
-  articles: number;
-  unlockHint?: string;
-  ctaLabel: string;
-  status: TierStatus;
+  topics: string[];
 };
 
 const tiers: LearningTier[] = [
   {
-    tier: "Tier 1",
-    title: "Stellar Basics",
-    duration: "4 hours",
-    level: "Beginner",
+    tier: "Foundations",
+    title: "Stellar basics",
     description:
-      "Master wallets, transactions, and the Stellar Consensus Protocol — the foundation for everything on the network.",
-    videos: 12,
-    articles: 5,
-    unlockHint: "Unlocks 5 Quests and Access to Tier 2",
-    ctaLabel: "Start Tier 1",
-    status: "available",
+      "An introduction to wallets, public networks, and digital payments.",
+    topics: ["Wallet concepts", "Network basics"],
   },
   {
-    tier: "Tier 2",
-    title: "Stellar Integration",
-    duration: "3 hours",
-    level: "Intermediate",
+    tier: "Smart contracts",
+    title: "Soroban concepts",
     description:
-      "Connect to Horizon, use the Stellar SDK, and build your first Soroban smart contract integrations.",
-    videos: 10,
-    articles: 4,
-    ctaLabel: "Complete Tier 1",
-    status: "locked",
+      "Explore what smart contracts are and how Soroban relates to Stellar.",
+    topics: ["Contract fundamentals", "Soroban overview"],
   },
   {
-    tier: "Tier 3",
-    title: "Scale node to L2",
-    duration: "7 hours",
-    level: "Advanced",
+    tier: "Digital finance",
+    title: "Safer digital payments",
     description:
-      "Deploy production-grade infrastructure and bridge Stellar assets to L2 networks at scale.",
-    videos: 18,
-    articles: 8,
-    ctaLabel: "Complete Tier 2",
-    status: "locked",
+      "Learn common digital payment terms and basic wallet safety practices.",
+    topics: ["Payment basics", "Key safety"],
   },
 ];
 
@@ -171,53 +132,28 @@ const LearningPaths = () => {
                   {tier.title}
                 </h3>
 
-                <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-text-muted">
-                  <span className="inline-flex items-center gap-1.5">
-                    <PathIcon name="clock" className="h-5 w-5 shrink-0" />
-                    {tier.duration}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <PathIcon name="sprout" className="h-4 w-4 shrink-0" />
-                    {tier.level}
-                  </span>
-                </div>
-
                 <p className="mt-4 text-sm leading-relaxed text-text-muted sm:text-base">
                   {tier.description}
                 </p>
 
-                <div className="mt-5 rounded-xl bg-secondary-background px-4 py-3.5">
-                  <ul className="space-y-2.5 text-sm text-text-secondary">
-                    <li className="flex items-center gap-2">
-                      <PathIcon name="play" className="h-4 w-4 shrink-0" />
-                      {tier.videos} Video lessons
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {tier.topics.map((topic) => (
+                    <li
+                      key={topic}
+                      className="rounded-full bg-secondary-background px-3 py-1.5 text-xs font-medium text-text-secondary"
+                    >
+                      {topic}
                     </li>
-                    <li className="flex items-center gap-2">
-                      <PathIcon name="article" className="h-4 w-4 shrink-0" />
-                      {tier.articles} Articles
-                    </li>
-                  </ul>
-                </div>
+                  ))}
+                </ul>
 
                 <div className="mt-auto pt-6">
-                  {tier.unlockHint ? (
-                    <p className="mb-3 text-xs text-text-muted sm:text-sm">
-                      {tier.unlockHint}
-                    </p>
-                  ) : null}
-
-                  <button
-                    type="button"
-                    disabled={tier.status === "locked"}
-                    aria-disabled={tier.status === "locked"}
-                    className={`w-full rounded-full px-4 py-3 text-sm font-bold transition sm:py-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                      tier.status === "available"
-                        ? "bg-primary text-text-primary hover:bg-primary/90"
-                        : "cursor-not-allowed bg-border text-text-secondary"
-                    }`}
+                  <Link
+                    href="/catalog"
+                    className="inline-flex w-full items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-bold text-text-primary transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:py-3.5"
                   >
-                    {tier.ctaLabel}
-                  </button>
+                    View sample lessons
+                  </Link>
                 </div>
               </article>
             ))}

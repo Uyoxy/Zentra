@@ -1,6 +1,6 @@
-# Learnault Design System
+# Zentra Design System
 
-A light-mode-first design system for the **Learnault Learn-to-Earn platform**.  
+A light-mode-first design system for the **Zentra learning platform preview**.  
 The aesthetic focuses on clarity, accessibility, and high-contrast CTAs suitable for educational content and Web3 interfaces.
 
 ---
@@ -247,7 +247,7 @@ Accessible
 Reward-driven  
 Web3-native  
 
-The system reflects Learnault’s mission:
+The system reflects Zentra’s mission:
 
 **Learning that converts directly into measurable value.**
 

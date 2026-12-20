@@ -1,6 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-
-
 
 
 const navLinks = {
@@ -44,7 +43,7 @@ const Footer = () => {
             {/* Logo */}
             <Link href="/" className="mb-5 flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/25 bg-primary/10">
-                <img src="/assets/logo-icon.svg" alt="" width={24} height={24} />
+                <Image src="/assets/logo-icon.svg" alt="" width={24} height={24} />
               </div>
               <span className="text-[17px] font-bold text-text-primary">
                 ZENTRA
@@ -83,13 +82,13 @@ const Footer = () => {
               </p>
               <ul className="space-y-3">
                 {items.map((item) => (
-                  <li key={item}>
+                  <li key={item.href}>
                     <Link
                       href={item.href}
                       className="group inline-flex items-center gap-1.5 text-sm text-text-muted transition hover:text-text-primary"
                     >
                       <span className="inline-block h-px w-0 bg-primary transition-all duration-200 group-hover:w-3" />
-                      {item}
+                      {item.label}
                     </Link>
                   </li>
                 ))}

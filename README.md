@@ -1,232 +1,79 @@
-# Zentra (APP)
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
-[![Stellar](https://img.shields.io/badge/Stellar-Built%20on%20SDF-black)](https://stellar.org)
+# Zentra
 
 **Innovation Without Limits.**
 
-Zentra is a decentralized learn-to-earn platform built on the Stellar blockchain, designed to make quality education, financial literacy, and digital skills accessible to everyone. It empowers learners to gain practical knowledge, earn blockchain-based rewards, and build verifiable credentials that demonstrate their achievements.
+Zentra is an educational platform frontend prototype. It contains a public
+landing page and sample learning, quiz, account, dashboard, and wallet screens.
+It is not yet a production learn-to-earn service: user accounts, saved course
+progress, rewards, wallet connections, and credential issuance/verification are
+not implemented in this repository.
 
-By combining education, blockchain technology, and financial incentives, Zentra creates opportunities for individuals to learn, grow, and participate in the global digital economy.
+The project is maintained at [github.com/uyoxy/Zentra](https://github.com/uyoxy/Zentra).
+This repository includes inherited application code and design assets; the MIT
+license and existing third-party attribution remain in effect.
 
-## Vision
+## What is in this repository
 
-A world where anyone, anywhere, can access quality education, develop valuable digital skills, earn while learning, and prove their abilities through verifiable blockchain credentials — regardless of their financial background or geographical location.
+- **Zentra application:** Next.js App Router, React, TypeScript, and Tailwind CSS.
+- **Sample learning pages:** static lesson outlines and an interactive sample
+  quiz; progress and results are not persisted.
+- **Account and wallet pages:** explicitly disclosed frontend previews; no
+  authentication, wallet provider, API, or blockchain service is connected.
+- **No backend or contracts:** the Zentra API and Zentra Contracts are not
+  included in this checkout. No Stellar/Soroban transaction is created or
+  submitted by this application.
 
-## Mission
+See [the architecture overview](./docs/ARCHITECTURE.md) for the current system
+boundaries and [the audit report](./docs/AUDIT_REPORT.md) for verified gaps and
+baseline checks.
 
-To remove barriers to education and economic opportunity by creating an accessible, transparent, and rewarding learning ecosystem powered by Stellar.
+## Requirements
 
-## Core Features
+- Node.js 20 or newer
+- npm (the checked-in GitHub Actions workflow uses npm)
 
-- **Learn & Earn:** Complete educational courses, learning modules, and assessments to earn Stellar-based digital rewards.
-- **Verifiable Credentials:** Record learning achievements and certifications using Stellar blockchain infrastructure, providing portable and verifiable proof of skills.
-- **Mobile-First Experience:** A responsive Progressive Web App (PWA) optimized for mobile devices and low-bandwidth environments.
-- **Financial Literacy:** Provide accessible educational resources that help individuals understand money management, savings, digital finance, and financial inclusion.
-- **Digital Skills Development:** Equip learners with practical knowledge and skills relevant to the modern digital economy.
-- **Privacy-Preserving Credentials:** Designed for future Zero-Knowledge (ZK) proof integration, enabling selective verification of achievements.
-- **Talent Discovery:** A B2B talent marketplace where employers can discover individuals with verified skills and credentials (planned paid feature).
-- **Blockchain-Powered Rewards:** Leverage Stellar's fast, low-cost infrastructure to facilitate transparent reward distribution.
-
-## Packages
-
-| Package | Description | Technology |
-|---|---|---|
-| `zentra` | Mobile-first learning platform frontend | React, Next.js, TypeScript, Tailwind CSS |
-| `zentra-api` | Backend API for authentication, users, courses, and rewards | Node.js, Express, PostgreSQL |
-| `zentra-contracts` | Soroban smart contracts for credential issuance and blockchain interactions | Rust, Soroban |
-
-## Architecture
-
-Zentra uses a modular architecture that connects the frontend learning experience with backend services and Stellar blockchain infrastructure.
-
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                      ZENTRA APPLICATION                      │
-│                  React • Next.js • TypeScript                │
-│                                                             │
-│       Learning • Courses • Assessments • User Dashboard      │
-└────────────────────────────┬────────────────────────────────┘
-                             │
-┌────────────────────────────▼────────────────────────────────┐
-│                       ZENTRA API                             │
-│                  Node.js • Express • PostgreSQL              │
-│                                                             │
-│       Authentication • Learning Progress • Rewards           │
-└────────────────────────────┬────────────────────────────────┘
-                             │
-┌────────────────────────────▼────────────────────────────────┐
-│                  STELLAR BLOCKCHAIN LAYER                    │
-│                                                             │
-│          Horizon API • Soroban Smart Contracts               │
-│                                                             │
-│       Credentials • Digital Assets • Reward Distribution     │
-└─────────────────────────────────────────────────────────────┘
-```
-
-For detailed technical information, see [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
-
-## Technology Stack
-
-**Frontend**
-- React
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Progressive Web App (PWA)
-
-**Backend**
-- Node.js
-- Express.js
-- PostgreSQL
-
-**Blockchain**
-- Stellar Network
-- Soroban Smart Contracts
-- Rust
-- Stellar Horizon API
-
-**Development Tools**
-- pnpm
-- Docker
-- Git and GitHub
-
-## Getting Started
-
-### Prerequisites
-
-Before getting started, ensure you have the following installed:
-
-- Node.js 20+
-- pnpm 10+
-- Rust (for smart contract development)
-- Docker (optional, for local database setup)
-
-### Installation
-
-Clone the repository:
+## Local development
 
 ```bash
-git clone https://github.com/uyoxy/zentra-api.git
-cd zentra-api
+npm ci
+cp .env.example .env.local
+npm run dev
 ```
 
-Install dependencies:
+Open [http://localhost:3000](http://localhost:3000). No runtime environment
+variables are currently needed; `.env.example` documents that explicitly.
+
+## Quality checks
 
 ```bash
-pnpm install
+npm test -- --run
+npm run lint
+npm run build
 ```
 
-Set up environment variables:
-
-```bash
-cp .env.example .env
-```
-
-Configure the required environment variables before starting the application.
-
-Start the development environment:
-
-```bash
-pnpm dev
-```
-
-### Development Workflow
-
-Run the development environment:
-
-```bash
-pnpm dev
-```
-
-Build the project:
-
-```bash
-pnpm build
-```
-
-Run tests:
-
-```bash
-pnpm test
-```
-
-Run lint checks:
-
-```bash
-pnpm lint
-```
-
-*Note: Available scripts may vary depending on the individual package.*
-
-## Project Roadmap
-
-- [x] Project concept and vision
-- [x] Stellar blockchain integration direction
-- [ ] User registration and authentication
-- [ ] Learner dashboard
-- [ ] Educational course and module management
-- [ ] Learning progress tracking
-- [ ] Assessments and completion verification
-- [ ] Stellar-based reward distribution
-- [ ] Soroban smart contract deployment
-- [ ] Verifiable learning credentials
-- [ ] Employer talent discovery platform
-- [ ] Privacy-preserving credential verification
+`npm run test:coverage` runs the Vitest coverage suite. The current CI workflow
+runs lint and build; see the audit report for the latest verified test and
+dependency-audit results.
 
 ## Documentation
 
-- [Architecture Documentation](./docs/ARCHITECTURE.md)
-- [API Documentation](./docs/API.md)
-- [Contributing Guide](./docs/CONTRIBUTING.md)
-- [Code of Conduct](./docs/CODE_OF_CONDUCT.md)
-- [Security Policy](./docs/SECURITY.md)
+- [Architecture](./docs/ARCHITECTURE.md)
+- [API status](./docs/API.md)
+- [Security policy and limitations](./docs/SECURITY.md)
+- [Contributing](./docs/CONTRIBUTING.md)
+- [Deployment](./docs/DEPLOYMENT.md)
+- [Repository audit](./docs/AUDIT_REPORT.md)
+- [Technical requirements draft](./docs/TRD.md)
 
-## Contributing
+## Stellar and Soroban
 
-We welcome developers, designers, educators, blockchain enthusiasts, and contributors who share our vision of making education and economic opportunities more accessible.
-
-If you would like to contribute:
-
-1. Fork the repository.
-2. Create a new feature branch.
-3. Make your changes.
-4. Run the relevant tests.
-5. Submit a pull request with a clear description of your contribution.
-
-Please review our [Contributing Guide](./docs/CONTRIBUTING.md) before submitting contributions.
-
-## Security
-
-Security is important to the Zentra ecosystem.
-
-If you discover a vulnerability, please report it responsibly. See our [Security Policy](./docs/SECURITY.md) for guidance.
+Stellar and Soroban are part of Zentra's intended product direction, but no
+wallet adapter, Stellar SDK, Soroban contract, testnet configuration, or
+transaction backend is present here. Do not enter wallet secrets or treat any
+displayed sample as a real balance, reward, credential, or transaction. Any
+future integration must use testnet first and must not expose signing secrets
+to browser code.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
-
-## Acknowledgments
-
-- [Stellar Development Foundation](https://stellar.org) for providing the blockchain infrastructure that makes accessible financial applications possible.
-- The open-source community for its tools, resources, and contributions.
-- Educators, developers, and learners working towards a more inclusive digital economy.
-
-## Contact & Community
-
-**Project:** Zentra
-
-**Tagline:** Innovation Without Limits.
-
-**GitHub:** [@uyoxy](https://github.com/uyoxy)
-
----
-
-<p align="center">
-  **ZENTRA**
-  
-  *Innovation Without Limits.*
-  
-  Building opportunities through education, technology, and blockchain.
-</p>
+This project is distributed under the MIT License. See [LICENSE](./LICENSE).
