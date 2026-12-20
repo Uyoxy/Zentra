@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import TextInput from "@/components/form/TextInput";
 import { Button } from "@/components/ui/Button";
 
@@ -42,8 +43,13 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="mb-6 flex items-center justify-center gap-2 sm:justify-start">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logo-icon.svg" alt="" className="h-7 w-7" />
+          <Image
+            src="/assets/logo-icon.svg"
+            alt=""
+            width={28}
+            height={28}
+            className="h-7 w-7"
+          />
           <span className="font-heading text-[18px] font-bold text-[#0F172A]">
             ZENTRA
           </span>

@@ -1,4 +1,4 @@
-# Learnault Web App Roadmap
+# Zentra Web App Roadmap
 
 This roadmap covers the complete learner, employer, partner, and administrator web application described by the TRD. It deliberately separates building missing product surfaces from connecting them to the API.
 
@@ -11,15 +11,17 @@ This roadmap covers the complete learner, employer, partner, and administrator w
 - A page backed only by hard-coded data is a prototype and remains `[~]`.
 - “Integrated” means loading, empty, success, validation, authorization, offline, and failure states are handled—not merely that a request is sent.
 
-Status baseline: 17 July 2026.
+Status baseline: 20 December 2026.
 
 ## Current implementation inventory
 
 - [x] Public landing page sections and shared styling exist.
-- [~] `/signup` and `/login` visual prototypes exist; authentication is not active.
-- [~] `/dashboard`, `/catalog`, `/learn`, `/quiz`, and `/wallet` prototypes exist with static data and non-functional actions.
+- [~] `/signup` and `/login` are disclosed visual previews; authentication is not active.
+- [~] `/catalog`, `/learn`, and `/quiz` use static sample content; enrollment and progress are not saved.
+- [~] `/dashboard` and `/wallet` explain unavailable data without displaying fabricated learner or transaction records.
 - [x] Basic button, input, textarea, badge, achievement, leaderboard, skeleton, toast, and empty-state components exist.
-- [~] Component/accessibility tests exist, but the suite currently has 2 failures out of 142 tests.
+- [~] Component/accessibility tests exist; baseline results and remaining failures are recorded in [the audit report](./docs/AUDIT_REPORT.md).
+- [x] Frontend-only architecture and absent API/blockchain integrations are documented.
 - [ ] No authenticated app shell, profile/settings area, course detail, learning-path detail, routed course player, lesson model, enrollment flow, or complete assessment flow exists.
 
 ## Phase 0 — Frontend architecture and design foundation

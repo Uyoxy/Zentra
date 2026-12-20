@@ -14,7 +14,6 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://github.com/uyoxy/Zentra"),
   applicationName: "Zentra",
   title: {
     default: "Zentra — Innovation Without Limits.",
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   description:
     "Explore accessible learning previews from Zentra — Innovation Without Limits.",
   icons: {
-    icon: "/favicon-32x32.svg",
+    icon: "/assets/logo-icon.svg",
   },
   openGraph: {
     type: "website",

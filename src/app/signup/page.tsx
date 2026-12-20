@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Syne } from "next/font/google";
+import Image from "next/image";
 import TextInput from "@/components/form/TextInput";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
@@ -304,8 +305,13 @@ export default function SignupPage() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="mb-6 flex items-center gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logo-icon.svg" alt="" className="h-7 w-7" />
+          <Image
+            src="/assets/logo-icon.svg"
+            alt=""
+            width={28}
+            height={28}
+            className="h-7 w-7"
+          />
           <span className={`${syne.className} text-[18px] font-bold text-[#0F172A]`}>
             ZENTRA
           </span>
