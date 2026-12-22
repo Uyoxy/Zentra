@@ -1,4 +1,4 @@
-# Zentra Web App Roadmap
+# Zentra Roadmap
 
 This roadmap covers the complete learner, employer, partner, and administrator web application described by the TRD. It deliberately separates building missing product surfaces from connecting them to the API.
 
@@ -11,16 +11,16 @@ This roadmap covers the complete learner, employer, partner, and administrator w
 - A page backed only by hard-coded data is a prototype and remains `[~]`.
 - “Integrated” means loading, empty, success, validation, authorization, offline, and failure states are handled—not merely that a request is sent.
 
-Status baseline: 20 December 2026.
+Status baseline: 22 December 2026.
 
 ## Current implementation inventory
 
 - [x] Public landing page sections and shared styling exist.
 - [~] `/signup` and `/login` are disclosed visual previews; authentication is not active.
 - [~] `/catalog`, `/learn`, and `/quiz` use static sample content; enrollment and progress are not saved.
-- [~] `/dashboard` and `/wallet` explain unavailable data without displaying fabricated learner or transaction records.
+- [~] `/dashboard` explains unavailable learner data; `/wallet` reads a Freighter public address and XLM balance from Stellar Testnet, while transactions, rewards, payouts, and credentials remain unavailable.
 - [x] Basic button, input, textarea, badge, achievement, leaderboard, skeleton, toast, and empty-state components exist.
-- [~] Component/accessibility tests exist; baseline results and remaining failures are recorded in [the audit report](./docs/AUDIT_REPORT.md).
+- [~] Component/accessibility tests exist; verification results and remaining dependency advisories are recorded in [the audit report](./docs/AUDIT_REPORT.md).
 - [x] Frontend-only architecture and absent API/blockchain integrations are documented.
 - [ ] No authenticated app shell, profile/settings area, course detail, learning-path detail, routed course player, lesson model, enrollment flow, or complete assessment flow exists.
 
@@ -50,8 +50,8 @@ Status baseline: 20 December 2026.
 ### Engineering baseline
 
 - [ ] Add a typed environment/config layer and a typed HTTP client without connecting unfinished pages.
-- [ ] Add lint, formatting, type-check, unit-test, accessibility-test, and production-build CI gates.
-- [ ] Fix the viewport and wallet-dashboard test failures and run tests once in CI mode rather than watch mode.
+- [~] Add lint, type-check, unit-test, and production-build CI gates; formatting and dedicated accessibility CI remain pending.
+- [x] Fix the stale viewport, wallet, login, landing-page, and quiz test/typecheck failures and run tests in CI mode.
 - [ ] Define browser support, mobile viewport matrix, performance budgets, and accessibility target (WCAG 2.2 AA).
 
 **Closure evidence:** all shells and primitives render responsively, keyboard navigation works, and CI is green before feature integration starts.
@@ -178,7 +178,7 @@ Status baseline: 20 December 2026.
 
 ### Wallet and rewards
 
-- [~] Refactor `/wallet` from a visual mock into balance, transaction, payout, and status components.
+- [~] `/wallet` reads a public Freighter address and XLM balance on Stellar Testnet; transaction history, rewards, payout, and status integrations remain unbuilt.
 - [ ] Build wallet overview for XLM/USDC balances, pending rewards, total earned, account status, and Explorer link.
 - [ ] Build paginated transaction history with reward, referral, withdrawal, adjustment, filter, and detail views.
 - [ ] Build reward confirmation with pending/finalized/failed/retrying states and transaction hash.

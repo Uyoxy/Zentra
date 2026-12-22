@@ -11,7 +11,7 @@ const faqData: FAQItem[] = [
   {
     question: "What is Zentra?",
     answer:
-      "Zentra is an educational platform preview with sample lessons covering practical skills, financial literacy, and blockchain fundamentals. Account, payment, wallet, and credential services are not connected in this preview.",
+      "Zentra is an educational platform preview with sample lessons covering practical skills, financial literacy, and blockchain fundamentals. Account, payment, rewards, and credential services are not connected. The wallet page offers an optional read-only Stellar Testnet balance lookup.",
   },
   {
     question: "How do I earn rewards?",
@@ -27,7 +27,7 @@ const faqData: FAQItem[] = [
   },
   {
     question: "Do I need crypto knowledge?",
-    answer: "No wallet is needed to explore the sample lessons. Do not enter a real PIN, password, or wallet secret into preview forms.",
+    answer: "No wallet is needed to explore the sample lessons. The optional wallet page reads public account data on Stellar Testnet only. Do not enter a PIN, password, or secret key into preview forms.",
   },
 ];
 

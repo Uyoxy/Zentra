@@ -34,7 +34,7 @@ const reasons: Reason[] = [
   {
     title: "Wallet concepts",
     description:
-      "Explore wallet and key concepts without connecting a wallet or sharing sensitive information.",
+      "Learn about wallet safety. The wallet page optionally reads public account data on Stellar Testnet and never requests a secret key.",
     icon: "/assets/why-zentra/digital-wallet.svg",
   },
   {
@@ -63,8 +63,8 @@ const WhyZentra = () => {
           </h2>
           <p className="mx-auto mt-5 max-w-160 text-base leading-tight text-text-secondary sm:text-lg sm:leading-[1.35]">
             Explore a growing set of learning previews built around practical
-            skills. Account, reward, wallet, and credential services are not
-            connected yet.
+            skills. Accounts, rewards, and credentials are not connected; the
+            optional wallet view is read-only and testnet-only.
           </p>
         </div>
 

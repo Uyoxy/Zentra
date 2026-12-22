@@ -5,12 +5,15 @@
 This repository is a frontend prototype. It has no production authentication,
 session management, authorization model, API, database access, wallet signing,
 reward issuance, or credential verification. The login and signup pages are
-disclosed previews and do not send or save submitted values. Do not enter real
-credentials, PINs, wallet addresses, or secret keys into preview screens.
+disclosed previews and do not send or save submitted values. The wallet page
+requests a public address through Freighter and reads its Stellar Testnet
+balance; that address is held in page memory only. Do not enter real credentials,
+PINs, or secret keys into preview screens.
 
 The application does not currently require runtime secrets. Never put Stellar
 secret keys, signing seeds, API tokens, or service credentials in client-side
-environment variables, source files, or browser storage.
+environment variables, source files, or browser storage. The wallet page does
+not request or store a secret key and does not sign or submit transactions.
 
 ## Reporting a vulnerability
 

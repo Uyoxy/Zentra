@@ -8,16 +8,22 @@ Pages are rendered from static UI and in-memory React state.
 
 ```text
 Browser
-  └── Zentra Next.js frontend
-       ├── Public landing page
-       ├── Static sample catalog, lesson, and quiz
-       └── Disclosed login, signup, dashboard, and wallet previews
+  ├── Zentra Next.js frontend
+  │    ├── Public landing page and static sample lessons/quiz
+  │    ├── Disclosed login, signup, and dashboard previews
+  │    └── Read-only wallet page (public address + XLM balance)
+  ├── Freighter browser extension (user-approved public address)
+  └── Stellar Testnet Horizon (account balance lookup)
 ```
 
 There is no API service, database, schema, migration, server-side session,
-wallet adapter, Stellar SDK, Horizon client, Soroban contract, or transaction
-worker in this repository. The words “Zentra API” and “Zentra Contracts” refer
-to planned components outside this checkout, not running services.
+Soroban contract, or transaction worker in this repository. The wallet page
+uses the Freighter API to request a public address and confirm the testnet
+network, then uses the Stellar SDK's Horizon client at
+`https://horizon-testnet.stellar.org` to load the account. An unfunded account
+is identified from Horizon's not-found response and linked to testnet Friendbot.
+No secret key is requested, stored, or logged. The app does not sign or submit
+transactions and does not connect to mainnet.
 
 ## Route inventory
 
@@ -30,7 +36,7 @@ to planned components outside this checkout, not running services.
 | `/login` | Client-side form validation only; does not authenticate or submit data. |
 | `/signup` | Interactive onboarding preview only; does not create an account. |
 | `/dashboard` | Honest empty/availability state; no learner records are loaded. |
-| `/wallet` | Honest unavailable state; no wallet or transaction data is shown. |
+| `/wallet` | Read-only Freighter connection on Stellar Testnet; displays the public key and native XLM balance. Transaction history, rewards, payouts, and credentials are not available. |
 
 ## Runtime and dependencies
 
@@ -38,7 +44,8 @@ to planned components outside this checkout, not running services.
 - TypeScript checks application types as part of the production build.
 - Tailwind CSS provides styling.
 - Vitest and Testing Library cover components and selected accessibility behaviors.
-- The GitHub Actions workflow installs with `npm ci`, then runs lint and build.
+- The GitHub Actions workflow installs with `npm ci`, then runs lint, typecheck,
+  tests, and build.
 
 No runtime environment variable is currently required. `.env.example` is
 intentionally explanatory rather than a source of placeholder credentials.
@@ -52,5 +59,6 @@ Stellar integration must explicitly configure testnet for development, verify
 transaction status and reward eligibility server-side, prevent duplicate
 claims, and handle submission failures without success-shaped fallbacks.
 
-No such integration is implemented here. This architecture document does not
-assert that those future services exist.
+Wallet access is limited to this client-side public-data read. Future account,
+learning-progress, reward, and credential operations still require the trusted
+backend/API boundaries described above.
