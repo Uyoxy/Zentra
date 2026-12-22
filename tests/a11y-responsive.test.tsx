@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import Home from "@/app/page";
 import { QuizContainer } from "@/components/quiz/quiz-container";
 import { FAQ } from "@/components/landing/FAQ";
+import { viewport } from "@/app/layout";
 
 function setViewport(width: number) {
   Object.defineProperty(window, "innerWidth", {
@@ -72,8 +73,7 @@ describe("Responsive Verification — FAQ", () => {
 
 describe("Responsive — Layout Stability", () => {
   it("viewport metatag exists for mobile", () => {
-    const viewport = document.querySelector('meta[name="viewport"]');
-    expect(viewport).toBeTruthy();
+    expect(viewport).toEqual({ width: "device-width", initialScale: 1 });
   });
 
   it("images have width/height to prevent CLS", () => {

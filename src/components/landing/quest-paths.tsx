@@ -63,7 +63,7 @@ const QuestPaths = () => {
         ))}
       </svg>
 
-      {/* Earn Quest badge */}
+      {/* Preview badge */}
       <div
         className="absolute left-6 top-6 z-10 sm:left-10 sm:top-10"
         style={{ fontFamily: poppins.style.fontFamily }}
@@ -118,7 +118,7 @@ const QuestPaths = () => {
                 aria-hidden="true"
               />
 
-              {/* Reward labels — dark prefix + green amount, no icon */}
+              {/* Learning topic labels */}
               {learningLabels.map((label) => (
                 <div
                   key={label.id}
@@ -145,7 +145,7 @@ const QuestPaths = () => {
       </div>
 
       {/* Float animation */}
-      <style jsx>{`
+      <style>{`
         @keyframes floatY {
           0%,
           100% {

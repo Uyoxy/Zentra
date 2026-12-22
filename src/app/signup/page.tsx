@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Syne } from "next/font/google";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import TextInput from "@/components/form/TextInput";
 import { Button } from "@/components/ui/Button";
@@ -243,13 +244,12 @@ function StepInterests({
   );
 }
 
-// ── Step 3 — Welcome bonus ───────────────────────────────────────────────────
+// ── Step 3 — Preview completion ─────────────────────────────────────────────
 function StepWelcome({ email }: { email: string }) {
   return (
     <div className="flex flex-col items-center gap-6 text-center">
-      {/* Reward badge */}
-      <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#F5B841]/20">
-        <span className="text-4xl" role="img" aria-label="gift">🎁</span>
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F5B841]/20 text-[#8A5B00]">
+        <Check className="h-8 w-8" aria-hidden="true" />
       </div>
 
       <div>

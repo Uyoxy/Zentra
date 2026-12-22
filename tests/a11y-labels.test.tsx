@@ -17,18 +17,17 @@ describe("Screen-Reader Labels — Home Page", () => {
 
   it("social media links have descriptive aria-labels", () => {
     render(<Home />);
-    const socialLinks = screen.getAllByRole("link", { name: /twitter|instagram|github/i });
-    expect(socialLinks.length).toBeGreaterThanOrEqual(3);
-    socialLinks.forEach((link) => {
-      expect(link).toHaveAttribute("aria-label");
-    });
+    expect(screen.getByLabelText("GitHub")).toHaveAttribute(
+      "href",
+      "https://github.com/uyoxy/Zentra",
+    );
   });
 
   it("footer section headings are present", () => {
     render(<Home />);
-    expect(screen.getByText("Platform")).toBeInTheDocument();
-    expect(screen.getByText("Resources")).toBeInTheDocument();
-    expect(screen.getByText("Legal")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Explore" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Project" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Account" })).toBeInTheDocument();
   });
 
   it("images marked as decorative have empty alt", () => {

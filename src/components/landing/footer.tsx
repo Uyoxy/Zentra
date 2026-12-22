@@ -75,11 +75,11 @@ const Footer = () => {
           {/* Nav columns */}
           {Object.entries(navLinks).map(([section, items]) => (
             <div key={section}>
-              <p
+              <h2
                 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted"
               >
                 {section}
-              </p>
+              </h2>
               <ul className="space-y-3">
                 {items.map((item) => (
                   <li key={item.href}>

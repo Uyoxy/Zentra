@@ -1,5 +1,5 @@
 import { Syne } from 'next/font/google';
-import { Button } from '@/components/ui/Button';
+import Link from 'next/link';
 
 const syne = Syne({
   subsets: ['latin'],
@@ -63,27 +63,28 @@ const ValueProposition = () => {
           <h2
             className={`${syne.className} text-3xl font-bold sm:text-5xl lg:text-6xl`}
           >
-            Start Learning.
+            Explore Learning.
           </h2>
 
           <h2
             className={`${syne.className} pb-4 pt-3 text-3xl font-bold sm:text-5xl lg:text-6xl`}
           >
-            Start Earning.
+            Build Skills.
           </h2>
 
           <p>
-            Join the decentralized education revolution. Build your skills, earn
-            real rewards, and connect with global opportunities today.
+            Explore sample lessons in practical skills and digital topics.
+            Learning progress, rewards, and credentials are not connected in
+            this preview.
           </p>
         </div>
 
-        <Button
-          type="button"
-          className="px-6 py-3 mt-2 text-sm font-bold transition border border-transparent rounded-full bg-surface text-text-primary hover:bg-transparent sm:px-10 md:mt-8 hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        <Link
+          href="/catalog"
+          className="inline-flex items-center justify-center px-6 py-3 mt-2 text-sm font-bold transition border border-transparent rounded-full bg-surface text-text-primary hover:bg-transparent sm:px-10 md:mt-8 hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          Start Learning
-        </Button>
+          Explore lessons
+        </Link>
       </div>
     </section>
   );

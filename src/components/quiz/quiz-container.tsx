@@ -245,7 +245,7 @@ export function QuizContainer() {
 
   if (isComplete) {
     const score = answers.filter(
-      (a, i) => a === MOCK_QUESTIONS[i].correctIndex,
+      (a, i) => a === SAMPLE_QUESTIONS[i].correctIndex,
     ).length;
     return (
       <QuizResults

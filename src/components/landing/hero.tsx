@@ -1,4 +1,4 @@
-import { heroBg, heroPeople, people } from '../../../public/assets';
+import { heroBg, heroPeople } from '../../../public/assets';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -50,16 +50,9 @@ const Hero = () => {
             </Link>
           </div>
 
-          <div className="flex items-center justify-center gap-3 sm:justify-start">
-            <Image
-              src={people}
-              alt="Learners joined"
-              width={45}
-              height={24}
-              className="w-auto h-6"
-            />
+          <div className="flex items-center justify-center sm:justify-start">
             <p className="text-sm font-medium text-text-primary">
-              1k+               Learn at your own pace
+              Sample lessons across practical topics
             </p>
           </div>
         </div>
@@ -67,7 +60,7 @@ const Hero = () => {
         <div className="order-1 mx-auto w-full max-w-[360px] lg:order-2 lg:max-w-[524px] lg:justify-self-center">
           <Image
             src={heroPeople}
-            alt="Learners exploring a digital learning experience"
+            alt="Illustration of people exploring a digital learning experience"
             width={524}
             height={619}
             priority

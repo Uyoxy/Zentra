@@ -34,6 +34,7 @@ vi.mock('next/image', () => ({
   __esModule: true,
   default: vi.fn((props) => {
     const { src, alt, fill, ...rest } = props
+    delete rest.priority
     if (fill) {
       rest.width = '100%'
       rest.height = '100%'

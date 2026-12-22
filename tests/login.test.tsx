@@ -10,9 +10,7 @@ describe("Login screen", () => {
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Email address")).toBeInTheDocument();
     expect(screen.getByLabelText("PIN")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /Forgot PIN/i })
-    ).toBeInTheDocument();
+    expect(screen.getByText("Account recovery is not available in this preview.")).toBeInTheDocument();
     const createAccount = screen.getByRole("link", {
       name: /Create an account/i,
     });
