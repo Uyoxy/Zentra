@@ -32,7 +32,7 @@ export const MOCK_LESSON: Lesson = {
     {
       heading: "Wallets and keys",
       image: {
-        src: "/assets/why-learnault/digital-wallet.svg",
+        src: "/assets/why-zentra/digital-wallet.svg",
         alt: "A digital wallet",
       },
       body: [
@@ -42,7 +42,7 @@ export const MOCK_LESSON: Lesson = {
     },
     {
       heading: "Earning while you learn",
-      image: { src: "/assets/why-learnault/earn.svg", alt: "A reward coin" },
+      image: { src: "/assets/why-zentra/earn.svg", alt: "A learning milestone" },
       body: [
         "Learning platforms can use rewards to encourage people to complete lessons.",
         "Zentra does not currently issue rewards or record learner progress on Stellar.",

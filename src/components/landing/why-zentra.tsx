@@ -17,37 +17,37 @@ const reasons: Reason[] = [
     title: "Learning previews",
     description:
       "Explore lesson previews on practical topics. Rewards are not issued in this frontend preview.",
-    icon: "/assets/why-learnault/earn.svg",
+    icon: "/assets/why-zentra/earn.svg",
   },
   {
     title: "Credentials, explained",
     description:
       "Learn how verifiable credentials work. Zentra does not currently issue on-chain credentials.",
-    icon: "/assets/why-learnault/protection.svg",
+    icon: "/assets/why-zentra/protection.svg",
   },
   {
     title: "Self-paced exploration",
     description:
       "Start with self-paced sample lessons designed for a broad range of learners.",
-    icon: "/assets/why-learnault/community.svg",
+    icon: "/assets/why-zentra/community.svg",
   },
   {
     title: "Wallet concepts",
     description:
       "Explore wallet and key concepts without connecting a wallet or sharing sensitive information.",
-    icon: "/assets/why-learnault/digital-wallet.svg",
+    icon: "/assets/why-zentra/digital-wallet.svg",
   },
   {
     title: "Payments, explained",
     description:
       "Read about payment concepts. Wallet connections and payouts are not available yet.",
-    icon: "/assets/why-learnault/payouts.svg",
+    icon: "/assets/why-zentra/payouts.svg",
   },
   {
     title: "Open preview",
     description:
       "Browse the current learning preview without an account.",
-    icon: "/assets/why-learnault/global.svg",
+    icon: "/assets/why-zentra/global.svg",
   },
 ];
 

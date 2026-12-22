@@ -5,8 +5,7 @@ import Image from "next/image";
 import TextInput from "@/components/form/TextInput";
 import { Button } from "@/components/ui/Button";
 
-// Frontend/design only — no real authentication. Validation below is purely
-// visual; the commented-out auth-context mock is intentionally out of scope.
+// Frontend preview only — no real authentication or data submission.
 const PIN_LENGTH = 6;
 
 function isValidEmail(v: string) {
