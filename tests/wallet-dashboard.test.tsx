@@ -99,7 +99,9 @@ describe("WalletDashboard", () => {
       "href",
       `https://friendbot.stellar.org/?addr=${encodeURIComponent(publicKey)}`,
     );
-    expect(screen.getByText("This testnet account has not been funded.")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "This testnet account has not been funded.",
+    );
   });
 
   it("shows a network error when Horizon cannot load the account", async () => {
